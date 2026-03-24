@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nutrição e Diabetes — Curiosidades Científicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark-green: #1B5E3D;
+  --med-green: #2E7D52;
+  --light-green: #4CAF6E;
+  --teal: #00796B;
+  --sage: #84B59F;
+  --cream: #F5F0E8;
+  --warm-white: #FAFAF5;
+  --sand: #E8E0D0;
+  --dark-text: #2C3E2D;
+  --body-text: #3E4F3E;
+  --muted: #6B7D6B;
+  --accent: #D4A853;
+  --alert-red: #C0392B;
+  --warm-orange: #E67E22;
+  --mint: #E0F2F1;
+  --light-green-bg: #E8F5E9;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(27,94,61,0.08);
+  --shadow-lg: 0 12px 48px rgba(27,94,61,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--cream);
+  color: var(--body-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ====== HERO ====== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(165deg, #0D3B25 0%, #1B5E3D 40%, #2E7D52 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(132,181,159,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(212,168,83,0.1) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-particles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+  animation: float-up linear infinite;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  border-radius: 50px;
+  padding: 0.4rem 1.2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.7rem;
+  color: var(--sage);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: fadeIn 0.8s ease;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse-dot 2s ease infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.hero-icon-cluster {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  animation: fadeIn 1s ease 0.2s both;
+}
+
+.hero-icon-cluster span {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+  animation: gentle-bob 3s ease-in-out infinite;
+}
+
+.hero-icon-cluster span:nth-child(2) { animation-delay: 0.5s; }
+.hero-icon-cluster span:nth-child(3) { animation-delay: 1s; }
+
+@keyframes gentle-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+  animation: slideUp 0.8s ease 0.3s both;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.hero .subtitle {
+  font-size: clamp(0.95rem, 3vw, 1.15rem);
+  color: var(--sage);
+  font-weight: 300;
+  max-width: 380px;
+  margin: 0.8rem auto 2rem;
+  animation: slideUp 0.8s ease 0.5s both;
+}
+
+.hero-scroll-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: fadeIn 1s ease 1.2s both;
+  cursor: pointer;
+}
+
+.hero-scroll-cta .arrow {
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+  animation: bounce-down 1.5s ease infinite;
+}
+
+@keyframes bounce-down {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(6px); }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ====== NAV STICKY ====== */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(27,94,61,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+
+.sticky-nav-inner {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  min-width: max-content;
+}
+
+.sticky-nav a {
+  flex-shrink: 0;
+  padding: 0.85rem 1.1rem;
+  color: var(--sage);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.sticky-nav a:hover, .sticky-nav a.active {
+  color: #fff;
+  border-bottom-color: var(--accent);
+  background: rgba(255,255,255,0.05);
+}
+
+/* ====== SECTIONS ====== */
+.section {
+  padding: 3rem 1.25rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.6rem;
+}
+
+.section-tag .tag-line {
+  width: 24px; height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--dark-green);
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.section h2 em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.section .lead {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  max-width: 560px;
+}
+
+/* ====== CURIOSITY CARDS ====== */
+.curiosity-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.curiosity-card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.curiosity-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.curiosity-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.curiosity-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 1.2rem;
+  background: linear-gradient(135deg, var(--dark-green), var(--med-green));
+  color: #fff;
+}
+
+.curiosity-card .card-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.curiosity-card .card-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  background: rgba(255,255,255,0.15);
+  padding: 0.15rem 0.5rem;
+  border-radius: 50px;
+  letter-spacing: 0.1em;
+}
+
+.curiosity-card .card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+.curiosity-card .card-body {
+  padding: 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--body-text);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.3s ease;
+}
+
+.curiosity-card.open .card-body {
+  max-height: 600px;
+  padding: 1.2rem;
+}
+
+.curiosity-card .card-body:not(.open) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.curiosity-card .card-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  transition: color 0.3s;
+  gap: 0.3rem;
+}
+
+.curiosity-card .card-toggle .chevron {
+  transition: transform 0.3s ease;
+  font-size: 0.85rem;
+}
+
+.curiosity-card.open .card-toggle .chevron {
+  transform: rotate(180deg);
+}
+
+.card-ref {
+  display: block;
+  margin-top: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--mint);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  color: var(--teal);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.card-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  background: var(--light-green-bg);
+  padding: 0.2rem 0.7rem;
+  border-radius: 6px;
+  margin: 0.2rem 0;
+}
+
+.card-stat strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+  color: var(--dark-green);
+}
+
+.card-stat span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ====== HIGHLIGHT BANNER ====== */
+.highlight-banner {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, var(--dark-green), var(--teal));
+  border-radius: var(--radius);
+  color: #fff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.highlight-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(212,168,83,0.15), transparent 60%);
+  pointer-events: none;
+}
+
+.highlight-banner .big-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.highlight-banner p {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--sage);
+}
+
+/* ====== TREATMENT TIMELINE ====== */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--accent), var(--teal), var(--dark-green));
+  border-radius: 3px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2rem;
+  opacity: 0;
+  transform: translateX(-15px);
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.6s ease;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.7rem;
+  top: 0.35rem;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timeline-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--dark-green);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-item .year-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item p {
+  font-size: 0.88rem;
+  color: var(--body-text);
+  line-height: 1.65;
+}
+
+/* ====== LITERATURE SECTION ====== */
+.lit-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--teal);
+  transition: border-color 0.3s;
+  opacity: 0;
+  transform: translateY(15px);
+}
+
+.lit-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.5s ease;
+}
+
+.lit-card:hover { border-left-color: var(--accent); }
+
+.lit-card .lit-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  margin-bottom: 0.3rem;
+}
+
+.lit-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  color: var(--dark-green);
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.lit-card .lit-authors {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+
+.lit-card .lit-journal {
+  font-size: 0.73rem;
+  color: var(--teal);
+  font-style: italic;
+}
+
+.lit-card .lit-finding {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--light-green-bg);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--dark-green);
+  line-height: 1.5;
+}
+
+.lit-card .lit-finding strong {
+  color: var(--teal);
+}
+
+/* ====== PLATE VISUAL ====== */
+.plate-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.plate-svg-wrap {
+  width: min(300px, 80vw);
+  height: min(300px, 80vw);
+  margin-bottom: 1.5rem;
+}
+
+.plate-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.plate-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-size: 0.8rem;
+  color: var(--dark-text);
+}
+
+.plate-legend-item .pli-dot {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ====== COUNTER ANIM ====== */
+.counter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.counter-box {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border-top: 3px solid var(--teal);
+}
+
+.counter-box .counter-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 600;
+  color: var(--dark-green);
+}
+
+.counter-box .counter-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+/* ====== FOOTER ====== */
+.site-footer {
+  background: linear-gradient(165deg, #0D3B25, #1B5E3D);
+  color: var(--sage);
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 80%, rgba(132,181,159,0.08), transparent 50%);
+  pointer-events: none;
+}
+
+.footer-uni {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+.footer-course {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.footer-students {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.footer-students .student-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.35rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+.student-chip::before {
+  content: '👤';
+  font-size: 0.7rem;
+}
+
+.footer-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 1.5rem auto;
+}
+
+.footer-refs {
+  text-align: left;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-refs h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.footer-refs p {
+  font-size: 0.68rem;
+  color: var(--sage);
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+  padding-left: 1rem;
+  text-indent: -1rem;
+}
+
+.footer-disclaimer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ====== BACK TO TOP ====== */
+.back-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  background: var(--dark-green);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 90;
+}
+
+.back-top.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back-top:hover {
+  background: var(--accent);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (min-width: 768px) {
+  .section { padding: 4rem 2rem; }
+  .curiosity-grid { gap: 1.2rem; }
+  .counter-row { grid-template-columns: repeat(4, 1fr); }
+  .plate-legend { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ====== ANIMATIONS ====== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<header class="hero" id="top">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Baseado em Evidências Científicas
+  </div>
+  <div class="hero-icon-cluster">
+    <span>💚</span>
+    <span>🍎</span>
+    <span>🔬</span>
+  </div>
+  <h1>Nutrição e<br><em>Diabetes</em></h1>
+  <p class="subtitle">Curiosidades científicas, tratamentos e literatura — um guia interativo fundamentado nas diretrizes da ADA e em meta-análises de ensaios clínicos randomizados.</p>
+  <div class="hero-scroll-cta" onclick="document.getElementById('curiosidades').scrollIntoView({behavior:'smooth'})">
+    <span>Explorar</span>
+    <div class="arrow"></div>
+  </div>
+</header>
+
+<!-- ====== STICKY NAV ====== -->
+<nav class="sticky-nav">
+  <div class="sticky-nav-inner">
+    <a href="#curiosidades">Curiosidades</a>
+    <a href="#tratamento">Tratamento</a>
+    <a href="#prato">Prato Saudável</a>
+    <a href="#literatura">Literatura</a>
+    <a href="#creditos">Créditos</a>
+  </div>
+</nav>
+
+<!-- ====== SEÇÃO 1: CURIOSIDADES ====== -->
+<section class="section" id="curiosidades">
+  <div class="section-tag"><span class="tag-line"></span> Você sabia?</div>
+  <h2>Curiosidades <em>Científicas</em></h2>
+  <p class="lead">Fatos surpreendentes sobre diabetes, alimentação e metabolismo, todos respaldados por artigos publicados em periódicos indexados.</p>
+
+  <div class="counter-row fade-in">
+    <div class="counter-box">
+      <div class="counter-val" data-target="537">0</div>
+      <div class="counter-label">milhões de adultos com diabetes no mundo (IDF, 2021)</div>
+    </div>
+    <div class="counter-box">
+      <div class="counter-val" data-target="90" data-suffix="%">0</div>
+      <div class="counter-label">dos casos são diabetes tipo 2</div>
+    </div>
+    <div class="counter-box">
+      <div class="counter-val" data-target="50" data-suffix="%">0</div>
+      <div class="counter-label">não sabem que têm a doença</div>
+    </div>
+    <div class="counter-box">
+      <div class="counter-val" data-target="2" data-suffix="%">0</div>
+      <div class="counter-label">redução possível de HbA1c com terapia nutricional</div>
+    </div>
+  </div>
+
+  <div class="curiosity-grid" id="curiosity-container"></div>
+</section>
+
+<!-- ====== HIGHLIGHT ====== -->
+<div class="section">
+  <div class="highlight-banner fade-in">
+    <div class="big-num">-52%</div>
+    <p>O estudo PREDIMED demonstrou que a dieta Mediterrânea reduziu em até 52% a incidência de diabetes tipo 2 em participantes de alto risco cardiovascular — sem exigir perda de peso.</p>
+  </div>
+</div>
+
+<!-- ====== SEÇÃO 2: TRATAMENTO NUTRICIONAL ====== -->
+<section class="section" id="tratamento">
+  <div class="section-tag"><span class="tag-line"></span> Evolução Científica</div>
+  <h2>Marcos do <em>Tratamento</em> Nutricional</h2>
+  <p class="lead">A história da abordagem nutricional no diabetes é fascinante e reflete avanços científicos decisivos.</p>
+
+  <div class="timeline" id="timeline-container"></div>
+</section>
+
+<!-- ====== SEÇÃO 3: PRATO SAUDÁVEL ====== -->
+<section class="section" id="prato">
+  <div class="section-tag"><span class="tag-line"></span> Evidência Aplicada</div>
+  <h2>O Prato <em>Saudável</em></h2>
+  <p class="lead">Recomendação da ADA (Standards of Care 2026) traduzida em uma ferramenta visual prática.</p>
+
+  <div class="plate-visual fade-in">
+    <div class="plate-svg-wrap">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="plateShadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1B5E3D" flood-opacity="0.15"/>
+          </filter>
+        </defs>
+        <circle cx="150" cy="150" r="140" fill="#E8E8E8" filter="url(#plateShadow)"/>
+        <circle cx="150" cy="150" r="125" fill="#F8F8F8"/>
+        <!-- Vegetables 50% -->
+        <path d="M150,25 A125,125 0 0,1 150,275 Z" fill="#81C784" opacity="0.9">
+          <animate attributeName="opacity" from="0" to="0.9" dur="0.8s" fill="freeze"/>
+        </path>
+        <!-- Protein 25% -->
+        <path d="M150,25 A125,125 0 0,0 41,97 L150,150 Z" fill="#EF9A9A" opacity="0.8">
+          <animate attributeName="opacity" from="0" to="0.8" dur="0.8s" begin="0.3s" fill="freeze"/>
+        </path>
+        <!-- Carbs 25% bottom-left -->
+        <path d="M41,97 A125,125 0 0,0 41,203 L150,150 Z" fill="#FFE082" opacity="0.8">
+          <animate attributeName="opacity" from="0" to="0.8" dur="0.8s" begin="0.5s" fill="freeze"/>
+        </path>
+        <path d="M41,203 A125,125 0 0,0 150,275 L150,150 Z" fill="#CE93D8" opacity="0.6">
+          <animate attributeName="opacity" from="0" to="0.6" dur="0.8s" begin="0.7s" fill="freeze"/>
+        </path>
+        <!-- Dividers -->
+        <line x1="150" y1="25" x2="150" y2="275" stroke="white" stroke-width="3"/>
+        <line x1="41" y1="97" x2="150" y2="150" stroke="white" stroke-width="2.5"/>
+        <line x1="41" y1="203" x2="150" y2="150" stroke="white" stroke-width="2.5"/>
+        <!-- Labels -->
+        <text x="215" y="148" font-family="sans-serif" font-size="20" fill="#2E7D32" font-weight="bold" text-anchor="middle">50%</text>
+        <text x="215" y="166" font-family="sans-serif" font-size="11" fill="#2E7D32" text-anchor="middle">Vegetais</text>
+        <text x="105" y="82" font-family="sans-serif" font-size="15" fill="#C62828" font-weight="bold" text-anchor="middle">25%</text>
+        <text x="85" y="210" font-family="sans-serif" font-size="15" fill="#6A1B9A" font-weight="bold" text-anchor="middle">25%</text>
+      </svg>
+    </div>
+    <div class="plate-legend">
+      <div class="plate-legend-item"><span class="pli-dot" style="background:#81C784"></span>Vegetais não amiláceos</div>
+      <div class="plate-legend-item"><span class="pli-dot" style="background:#EF9A9A"></span>Proteínas magras</div>
+      <div class="plate-legend-item"><span class="pli-dot" style="background:#FFE082"></span>Grãos integrais</div>
+      <div class="plate-legend-item"><span class="pli-dot" style="background:#CE93D8"></span>Carboidratos complexos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SEÇÃO 4: LITERATURA ====== -->
+<section class="section" id="literatura">
+  <div class="section-tag"><span class="tag-line"></span> Base Científica</div>
+  <h2>Literatura <em>Científica</em></h2>
+  <p class="lead">Artigos, diretrizes e meta-análises que fundamentam cada orientação deste material.</p>
+
+  <div id="literature-container"></div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="site-footer" id="creditos">
+  <div style="position:relative;z-index:1">
+    <div style="font-size:2.5rem;margin-bottom:0.5rem">🎓</div>
+    <div class="footer-uni">Universidade Salgado de Oliveira</div>
+    <div class="footer-course">Curso de Bacharelado em Nutrição</div>
+
+    <div class="footer-students">
+      <span class="student-chip">Brena Paulino</span>
+      <span class="student-chip">Nathalia Morais</span>
+      <span class="student-chip">Cauã Vieira de Sousa</span>
+      <span class="student-chip">Phamela Maia</span>
+      <span class="student-chip">Fernanda Cristina Lima</span>
+      <span class="student-chip">Sara Oliveira</span>
+      <span class="student-chip">Ruth Damacena</span>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-refs">
+      <h3>Referências Bibliográficas Completas</h3>
+      <p>1. American Diabetes Association Professional Practice Committee. Standards of Care in Diabetes — 2026. <em>Diabetes Care</em>, 49(Suppl 1), 2026.</p>
+      <p>2. American Diabetes Association Professional Practice Committee. Standards of Care in Diabetes — 2024. <em>Diabetes Care</em>, 47(Suppl 1), 2024.</p>
+      <p>3. American Diabetes Association. Standards of Care in Diabetes — 2025. <em>Diabetes Care</em>, 48(Suppl 1), 2025.</p>
+      <p>4. Zheng X, Cao Y et al. Mediterranean diet on cardiovascular risk factors, glycemic control and weight loss in type 2 diabetes: a meta-analysis. <em>Nutrition & Diabetes</em>, 2024.</p>
+      <p>5. Huo R et al. Effects of Mediterranean-style diet on glycemic control, weight loss and cardiovascular risk factors among type 2 diabetes individuals: a meta-analysis. <em>Eur J Clin Nutr</em>, 69:1200–1212, 2015.</p>
+      <p>6. Salas-Salvadó J, Bulló M, Babio N et al. Reduction in the incidence of type 2 diabetes with the Mediterranean diet: results of the PREDIMED-Reus nutrition intervention randomized trial. <em>Diabetes Care</em>, 34:14–19, 2011.</p>
+      <p>7. Koloverou E, Esposito K et al. Mediterranean Diet and Diabetes: Prevention and Treatment. <em>Nutrients</em>, PMC 2014.</p>
+      <p>8. Sleiman D, Al-Badri MR, Azar ST. Effect of Mediterranean diet in diabetes control and cardiovascular risk modification: a systematic review. <em>Front Public Health</em>, 3:69, 2015.</p>
+      <p>9. Evert AB et al. Nutrition therapy for adults with diabetes or prediabetes: a consensus report. <em>Diabetes Care</em>, 42:731–754, 2019.</p>
+      <p>10. NCBI/Endotext: Dietary Advice for Individuals with Diabetes. Last update April 2024.</p>
+      <p>11. International Diabetes Federation. IDF Diabetes Atlas, 10th edition. Brussels, Belgium, 2021.</p>
+      <p>12. Ajala O, English P, Pinkney J. Systematic review and meta-analysis of different dietary approaches to the management of type 2 diabetes. <em>Am J Clin Nutr</em>, 97:505–516, 2013.</p>
+      <p>13. Schwingshackl L et al. A network meta-analysis on the comparative efficacy of different dietary approaches on glycaemic control in patients with type 2 diabetes mellitus. <em>Eur J Epidemiol</em>, 33:157–170, 2018.</p>
+      <p>14. Ley SH et al. Prevention and management of type 2 diabetes: dietary components and nutritional strategies. <em>The Lancet</em>, 383:1999–2007, 2014.</p>
+      <p>15. Franz MJ et al. Academy of Nutrition and Dietetics nutrition practice guideline for type 1 and type 2 diabetes in adults. <em>J Acad Nutr Diet</em>, 117:1637–1658, 2017.</p>
+      <p>16. Esposito K et al. Mediterranean diet and type 2 diabetes. <em>Diabetes/Metabolism Research and Reviews</em>, 30:34–40, 2014.</p>
+      <p>17. Diabetes Prevention Program Research Group. Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin. <em>NEJM</em>, 346:393–403, 2002.</p>
+      <p>18. Pan A et al. Changes in water and beverage intake and long-term weight changes: results from three prospective cohort studies. <em>Int J Obesity</em>, 37:1378–1385, 2013.</p>
+      <p>19. Muraki I et al. Fruit consumption and risk of type 2 diabetes: results from three prospective longitudinal cohort studies. <em>BMJ</em>, 347:f5001, 2013.</p>
+      <p>20. Banting FG, Best CH. The internal secretion of the pancreas. <em>J Lab Clin Med</em>, 7:251–266, 1922.</p>
+    </div>
+
+    <div class="footer-disclaimer">
+      Este material é informativo e não substitui a consulta com um profissional de saúde qualificado.<br>
+      Procure um nutricionista ou médico para orientações individualizadas.
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ====== DATA: CURIOSIDADES ======
+const curiosities = [
+  {
+    icon: "🧬",
+    title: "A insulina foi descoberta por acidente",
+    body: `Em 1921, Frederick Banting e Charles Best isolaram a insulina a partir de pâncreas caninos em Toronto, Canadá. A descoberta rendeu o Prêmio Nobel de Fisiologia ou Medicina em 1923 — apenas dois anos depois. Antes disso, o diagnóstico de diabetes tipo 1 era essencialmente uma sentença de morte. A expectativa de vida após o diagnóstico era de apenas 1 a 3 anos. A primeira injeção de insulina em um humano ocorreu em janeiro de 1922, no paciente Leonard Thompson, de 14 anos.`,
+    ref: "Banting FG, Best CH. The internal secretion of the pancreas. J Lab Clin Med, 1922."
+  },
+  {
+    icon: "🫒",
+    title: "Azeite de oliva reduz glicemia sem perder peso",
+    body: `O estudo PREDIMED, um dos maiores ensaios clínicos randomizados sobre nutrição já realizados (7.447 participantes), demonstrou que a dieta Mediterrânea enriquecida com azeite de oliva extra-virgem reduziu a glicemia de jejum em <span class="card-stat"><strong>0,39</strong><span>mmol/L</span></span> nos primeiros 3 meses — sem nenhuma mudança no peso corporal. O azeite contém oleocanthal, um composto com ação anti-inflamatória comparável ao ibuprofeno, além de polifenóis que melhoram a sensibilidade à insulina.`,
+    ref: "Salas-Salvadó J et al. PREDIMED. Diabetes Care, 34:14–19, 2011."
+  },
+  {
+    icon: "🥦",
+    title: "A ordem dos alimentos no prato importa",
+    body: `Um estudo publicado no <em>Diabetes Care</em> pela equipe de Alpana Shukla (Weill Cornell) demonstrou que comer vegetais e proteínas <strong>antes</strong> dos carboidratos reduz o pico de glicose pós-prandial em até <span class="card-stat"><strong>73%</strong><span>a menos</span></span> e a secreção de insulina em até 48% — comparado a comer os carboidratos primeiro. Este efeito ocorre porque as fibras e proteínas retardam o esvaziamento gástrico, modulando a absorção de glicose.`,
+    ref: "Shukla AP et al. Food order has a significant impact on postprandial glucose and insulin levels. Diabetes Care, 2015."
+  },
+  {
+    icon: "🫐",
+    title: "Frutas inteiras protegem — sucos aumentam o risco",
+    body: `Uma análise de três grandes coortes prospectivas (Harvard) com mais de 187.000 participantes concluiu que o consumo de frutas inteiras — especialmente mirtilos (blueberries), uvas e maçãs — está associado a uma redução de <span class="card-stat"><strong>23%</strong><span>no risco</span></span> de diabetes tipo 2. Em contrapartida, substituir 3 porções de frutas inteiras por semana por suco de frutas <em>aumentou</em> o risco em 8%. A diferença está na fibra: frutas inteiras preservam a matriz alimentar que retarda a absorção do açúcar natural.`,
+    ref: "Muraki I et al. Fruit consumption and risk of type 2 diabetes. BMJ, 347:f5001, 2013."
+  },
+  {
+    icon: "🏃",
+    title: "150 minutos mudam tudo: o estudo DPP",
+    body: `O Diabetes Prevention Program (DPP), publicado no <em>NEJM</em>, é um dos estudos mais influentes da história da medicina preventiva. Demonstrou que intervenção no estilo de vida (150 min/semana de atividade moderada + perda de 7% do peso) reduziu a incidência de diabetes tipo 2 em <span class="card-stat"><strong>58%</strong><span>vs. placebo</span></span> — resultado superior à metformina (que reduziu 31%). Nos participantes acima de 60 anos, a redução chegou a 71%. Estes dados formam a base das recomendações atuais da ADA.`,
+    ref: "DPP Research Group. NEJM, 346:393–403, 2002."
+  },
+  {
+    icon: "🧠",
+    title: "O intestino 'conversa' com o cérebro sobre glicose",
+    body: `A dieta Mediterrânea modifica a composição da microbiota intestinal, aumentando bactérias produtoras de ácidos graxos de cadeia curta (AGCC) como butirato e propionato. Estes AGCC ativam receptores no intestino que estimulam a secreção de GLP-1 — o mesmo hormônio-alvo dos medicamentos como semaglutida (Ozempic). Uma meta-análise de 2025 com 1.337 participantes confirmou que a dieta Mediterrânea melhora tanto marcadores metabólicos quanto a diversidade microbiana.`,
+    ref: "Mediterranean diet, gut microbiota, and type 2 diabetes: systematic review. ScienceDirect, 2025."
+  },
+  {
+    icon: "💧",
+    title: "Trocar refrigerante por água reduz peso em 3 anos",
+    body: `Um estudo prospectivo de Harvard com mais de 120.000 profissionais de saúde acompanhados por até 20 anos mostrou que substituir uma porção diária de bebida açucarada por água esteve associado a uma redução de <span class="card-stat"><strong>0,49 kg</strong><span>a cada 4 anos</span></span>. A ADA 2025 passou a recomendar oficialmente a água como bebida principal, e adoçantes artificiais apenas com moderação e por curto prazo, dada a evidência inconclusiva sobre seus efeitos metabólicos a longo prazo.`,
+    ref: "Pan A et al. Int J Obesity, 37:1378–1385, 2013 | ADA Standards of Care 2025."
+  },
+  {
+    icon: "🌾",
+    title: "Fibras: o nutriente mais subestimado",
+    body: `A ADA recomenda um mínimo de <span class="card-stat"><strong>14g</strong><span>/1.000 kcal</span></span> de fibra — mas a maioria das pessoas consome menos da metade disso. A fibra solúvel (aveia, feijão, maçã) forma um gel no intestino que retarda a absorção de glicose e reduz colesterol LDL. A fibra insolúvel (vegetais, grãos integrais) melhora o trânsito intestinal e promove saciedade. Meta-análises mostram que cada aumento de 10g/dia de fibra total está associado a uma redução de 6% no risco de diabetes tipo 2.`,
+    ref: "ADA Standards of Care 2026 | Schwingshackl L et al. Eur J Epidemiol, 2018."
+  },
+  {
+    icon: "🐟",
+    title: "Comer peixe 2x por semana protege o coração diabético",
+    body: `A ADA e a AHA recomendam consumo de peixe rico em ômega-3 (salmão, sardinha, cavala) pelo menos 2 vezes por semana. Em pacientes com diabetes tipo 2 — que têm risco cardiovascular 2 a 4 vezes maior que a população geral —, o ômega-3 de origem marinha reduz triglicerídeos, melhora a função endotelial e tem propriedades anti-inflamatórias. A dieta Mediterrânea, que prioriza peixes e frutos do mar, mostrou redução de PA sistólica de <span class="card-stat"><strong>-4,17</strong><span>mmHg</span></span> em meta-análise.`,
+    ref: "Zheng X et al. Nutr & Diabetes, 2024 | ADA Standards of Care 2026."
+  },
+  {
+    icon: "😴",
+    title: "Dormir mal aumenta a resistência à insulina",
+    body: `A ADA 2024 incluiu pela primeira vez recomendações sobre saúde do sono nos Standards of Care. Estudos demonstram que dormir menos de 6 horas por noite aumenta significativamente a resistência à insulina e os níveis de cortisol, hormônio que eleva a glicemia. A privação de sono também desregula os hormônios da fome (grelina e leptina), levando a maior ingestão calórica. O rastreio de distúrbios do sono é agora recomendado como parte do cuidado integral ao paciente com diabetes.`,
+    ref: "ADA Standards of Care 2024–2025 | NIDDK Blog, 2024."
+  },
+  {
+    icon: "⚖️",
+    title: "Perder apenas 5-7% do peso já muda o panorama",
+    body: `Não é preciso atingir o peso ideal. A ADA 2026 recomenda uma meta inicial de perda de 5-7% do peso corporal para melhoria da glicemia. Para uma pessoa de 90 kg, isso representa apenas 4,5 a 6,3 kg. Esta modesta redução já melhora significativamente a sensibilidade à insulina, reduz a HbA1c, melhora o perfil lipídico e diminui a pressão arterial. O plano deve incluir nutrição, atividade física e suporte comportamental.`,
+    ref: "ADA Standards of Care 2026, Seção 8: Obesity and Weight Management."
+  },
+  {
+    icon: "🔬",
+    title: "A terapia nutricional reduz HbA1c tanto quanto medicamentos",
+    body: `De acordo com a ADA, a terapia nutricional médica (MNT) conduzida por nutricionista registrado pode reduzir a HbA1c em <span class="card-stat"><strong>0,3–2,0%</strong><span>no DM2</span></span> e <span class="card-stat"><strong>1,0–1,9%</strong><span>no DM1</span></span>. Para contextualizar: a metformina reduz a HbA1c em média 1,0-1,5%. Isso significa que uma intervenção nutricional bem conduzida pode ter impacto comparável a um dos medicamentos mais utilizados no mundo — sem efeitos colaterais medicamentosos.`,
+    ref: "Evert AB et al. Diabetes Care, 42:731–754, 2019 | ADA Standards of Care 2026."
+  }
+];
+
+// ====== DATA: TIMELINE ======
+const timelineData = [
+  { year: "1922", title: "Descoberta da Insulina", text: "Banting e Best isolam a insulina e aplicam no primeiro paciente humano. Uma revolução que transformou diabetes tipo 1 de sentença de morte em condição tratável." },
+  { year: "1993", title: "Estudo DCCT", text: "O Diabetes Control and Complications Trial demonstra que o controle glicêmico intensivo reduz complicações microvasculares em 50-76% no diabetes tipo 1." },
+  { year: "2002", title: "Estudo DPP — Marco da Prevenção", text: "O Diabetes Prevention Program prova que mudança de estilo de vida (dieta + exercício) é mais eficaz que metformina na prevenção do diabetes tipo 2: -58% vs -31%." },
+  { year: "2011", title: "PREDIMED — A Revolução Mediterrânea", text: "O maior ECR sobre dieta Mediterrânea demonstra redução de 52% na incidência de DM2 em população de alto risco cardiovascular, sem exigir perda de peso." },
+  { year: "2019", title: "Consenso ADA sobre Nutrição", text: "A ADA publica relatório de consenso enfatizando padrões alimentares em vez de nutrientes isolados, e a terapia nutricional como base do manejo do diabetes." },
+  { year: "2024", title: "Foco em Sono e Saúde Mental", text: "Standards of Care 2024 incluem pela primeira vez rastreio de sono, saúde mental e linguagem centrada na pessoa como parte do cuidado do diabetes." },
+  { year: "2025", title: "Água e Adoçantes Revisitados", text: "ADA 2025 recomenda água como bebida principal e adoçantes artificiais com moderação e por curto prazo, refletindo nova evidência sobre efeitos metabólicos." },
+  { year: "2026", title: "Dieta Mediterrânea para Prevenção", text: "Standards of Care 2026 inclui formalmente padrões alimentares Mediterrâneo e low-carb como estratégias com evidência para prevenção do DM2. Ênfase em monitorar nutrição adequada durante perda de peso." }
+];
+
+// ====== DATA: LITERATURE ======
+const litData = [
+  { type: "Diretriz Clínica", title: "Standards of Care in Diabetes — 2026", authors: "ADA Professional Practice Committee", journal: "Diabetes Care, 49(Suppl 1), 2026", finding: "Inclui padrões alimentares <strong>Mediterrâneo e low-carb</strong> para prevenção do DM2. Ênfase em atividade física ≥60 min/dia para jovens." },
+  { type: "Diretriz Clínica", title: "Standards of Care in Diabetes — 2024", authors: "ADA Professional Practice Committee", journal: "Diabetes Care, 47(Suppl 1), 2024", finding: "Primeira inclusão de <strong>rastreio de saúde do sono</strong> e uso de linguagem centrada na pessoa no cuidado do diabetes." },
+  { type: "Meta-análise", title: "Mediterranean diet on CV risk, glycemic control and weight in T2D", authors: "Zheng X, Cao Y, Zhang W, Wan X", journal: "Nutrition & Diabetes, 2024", finding: "Dieta Mediterrânea reduziu HbA1c em <strong>-0,39%</strong>, glicemia de jejum, IMC e pressão arterial sistólica (-4,17 mmHg)." },
+  { type: "ECR (Landmark)", title: "PREDIMED: Reduction in T2D incidence with Mediterranean diet", authors: "Salas-Salvadó J, Bulló M, Babio N et al.", journal: "Diabetes Care, 34:14–19, 2011", finding: "Redução de <strong>52%</strong> na incidência de DM2 com dieta Mediterrânea enriquecida com azeite, sem mudança no peso." },
+  { type: "ECR (Landmark)", title: "Diabetes Prevention Program (DPP)", authors: "DPP Research Group", journal: "NEJM, 346:393–403, 2002", finding: "Intervenção no estilo de vida reduziu incidência de DM2 em <strong>58%</strong> vs. 31% com metformina." },
+  { type: "Meta-análise", title: "Effects of Mediterranean-style diet on glycemic control among T2D", authors: "Huo R, Du T, Xu Y et al.", journal: "Eur J Clin Nutr, 69:1200–1212, 2015", finding: "Reduções significativas de HbA1c (<strong>-0,30%</strong>), glicemia de jejum, insulinemia, IMC e peso corporal." },
+  { type: "Consenso", title: "Nutrition therapy for adults with diabetes: consensus report", authors: "Evert AB, Dennison M, Gardner CD et al.", journal: "Diabetes Care, 42:731–754, 2019", finding: "MNT por nutricionista reduz HbA1c em <strong>0,3–2,0%</strong> no DM2 e 1,0–1,9% no DM1." },
+  { type: "Revisão Sistemática", title: "Mediterranean diet, gut microbiota, and type 2 diabetes", authors: "Systematic review and meta-analysis", journal: "ScienceDirect, November 2025", finding: "9 ECR (n=1.337): dieta Mediterrânea melhora <strong>microbiota intestinal</strong> e marcadores de metabolismo glicídico." },
+  { type: "Coorte Prospectiva", title: "Fruit consumption and risk of type 2 diabetes", authors: "Muraki I, Imamura F, Manson JE et al.", journal: "BMJ, 347:f5001, 2013", finding: "Frutas inteiras associadas a <strong>-23% risco</strong> de DM2; suco de frutas associado a +8% risco." },
+  { type: "Revisão", title: "Mediterranean Diet and Diabetes: Prevention and Treatment", authors: "Koloverou E, Esposito K et al.", journal: "Nutrients, PMC 2014", finding: "Evidência consistente de <strong>papel protetor</strong> da dieta Mediterrânea no controle glicêmico e redução de mortalidade." },
+  { type: "Meta-análise de Rede", title: "Dietary approaches on glycaemic control in T2DM", authors: "Schwingshackl L et al.", journal: "Eur J Epidemiol, 33:157–170, 2018", finding: "Dietas Mediterrânea, DASH e low-carb mostraram <strong>maior eficácia</strong> no controle glicêmico entre 9 padrões alimentares." },
+  { type: "Revisão (Lancet)", title: "Prevention and management of T2D: dietary components", authors: "Ley SH, Hamdy O, Mohan V, Hu FB", journal: "The Lancet, 383:1999–2007, 2014", finding: "Padrões alimentares globais são <strong>mais importantes</strong> do que nutrientes individuais para prevenção e manejo." },
+];
+
+// ====== RENDER CURIOSITIES ======
+const curiosityContainer = document.getElementById('curiosity-container');
+curiosities.forEach((c, i) => {
+  const card = document.createElement('div');
+  card.className = 'curiosity-card';
+  card.innerHTML = `
+    <div class="card-header">
+      <span class="card-icon">${c.icon}</span>
+      <span class="card-number">#${String(i+1).padStart(2,'0')}</span>
+      <span class="card-title">${c.title}</span>
+    </div>
+    <div class="card-body">
+      <p>${c.body}</p>
+      <div class="card-ref">📄 ${c.ref}</div>
+    </div>
+    <div class="card-toggle"><span>Ler mais</span><span class="chevron">▼</span></div>
+  `;
+  card.addEventListener('click', () => {
+    const wasOpen = card.classList.contains('open');
+    card.classList.toggle('open');
+    card.querySelector('.card-toggle span:first-child').textContent = wasOpen ? 'Ler mais' : 'Fechar';
+  });
+  curiosityContainer.appendChild(card);
+});
+
+// ====== RENDER TIMELINE ======
+const timelineContainer = document.getElementById('timeline-container');
+timelineData.forEach(t => {
+  const item = document.createElement('div');
+  item.className = 'timeline-item';
+  item.innerHTML = `
+    <span class="year-tag">${t.year}</span>
+    <h3>${t.title}</h3>
+    <p>${t.text}</p>
+  `;
+  timelineContainer.appendChild(item);
+});
+
+// ====== RENDER LITERATURE ======
+const litContainer = document.getElementById('literature-container');
+litData.forEach(l => {
+  const card = document.createElement('div');
+  card.className = 'lit-card';
+  card.innerHTML = `
+    <div class="lit-type">${l.type}</div>
+    <h4>${l.title}</h4>
+    <div class="lit-authors">${l.authors}</div>
+    <div class="lit-journal">${l.journal}</div>
+    <div class="lit-finding">${l.finding}</div>
+  `;
+  litContainer.appendChild(card);
+});
+
+// ====== PARTICLES ======
+const particlesEl = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const span = document.createElement('span');
+  span.style.left = Math.random() * 100 + '%';
+  span.style.animationDuration = (8 + Math.random() * 12) + 's';
+  span.style.animationDelay = Math.random() * 10 + 's';
+  span.style.width = span.style.height = (4 + Math.random() * 6) + 'px';
+  particlesEl.appendChild(span);
+}
+
+// ====== SCROLL OBSERVER ======
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.curiosity-card, .timeline-item, .lit-card, .fade-in').forEach(el => observer.observe(el));
+
+// ====== COUNTER ANIMATION ======
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '';
+      let current = 0;
+      const step = Math.max(1, Math.floor(target / 40));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = current + suffix;
+      }, 30);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.counter-val').forEach(el => counterObserver.observe(el));
+
+// ====== BACK TO TOP ======
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 600);
+});
+
+// ====== ACTIVE NAV ======
+const sections = document.querySelectorAll('section[id], footer[id]');
+const navLinks = document.querySelectorAll('.sticky-nav a');
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.sticky-nav a[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.2, rootMargin: '-80px 0px -60% 0px' });
+
+sections.forEach(s => navObserver.observe(s));
+</script>
+</body>
+</html>
